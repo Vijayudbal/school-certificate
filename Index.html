@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ಶಾಲಾ ದೃಢೀಕರಣ ಪತ್ರ</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- TOOLBAR -->
+<div class="app-toolbar no-print">
+
+    <div class="toolbar-title">
+        ಶಾಲಾ ದೃಢೀಕರಣ ಪತ್ರ — A4 Generator
+    </div>
+
+    <div class="toolbar-actions">
+
+        <button class="btn primary" id="downloadPdfBtn">
+            ⬇ Download PDF
+        </button>
+
+        <button class="btn" id="printBtn">
+            🖨 Print
+        </button>
+
+        <button class="btn secondary" id="clearBtn">
+            ↻ Clear
+        </button>
+
+    </div>
+
+</div>
+
+
+<main class="workspace">
+
+    <!-- INPUT PANEL -->
+    <section class="controls no-print">
+
+        <h2>ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ</h2>
+
+        <div class="grid">
+
+            <label>
+                ಶಾಲೆಯ ಹೆಸರು
+                <input
+                    id="schoolName"
+                    value="ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ">
+            </label>
+
+            <label>
+                ಶಾಲೆಯ ಸ್ಥಳ
+                <input
+                    id="schoolPlace"
+                    value="ಬುಗಡಿತಾಂಡಾ">
+            </label>
+
+            <label>
+                ಶಾಲಾ ವಿಳಾಸ
+                <input
+                    id="schoolAddress"
+                    placeholder="ಗ್ರಾಮ, ತಾಲೂಕು, ಜಿಲ್ಲೆ">
+            </label>
+
+            <label>
+                ಪ್ರಮಾಣ ಪತ್ರ ಶೀರ್ಷಿಕೆ
+                <input
+                    id="certificateTitle"
+                    value="ಶಾಲಾ ದೃಢೀಕರಣ ಪತ್ರ">
+            </label>
+
+            <label>
+                ವಿದ್ಯಾರ್ಥಿಯ ಹೆಸರು
+                <input
+                    id="studentName"
+                    placeholder="ಕನ್ನಡದಲ್ಲಿ ಹೆಸರು">
+            </label>
+
+            <label>
+                ತರಗತಿ
+                <input
+                    id="studentClass"
+                    placeholder="ಉದಾ: 8ನೇ ತರಗತಿ">
+            </label>
+
+            <label>
+                ಶೈಕ್ಷಣಿಕ ವರ್ಷ
+                <input
+                    id="academicYear"
+                    value="2026-27">
+            </label>
+
+            <label>
+                ಜನ್ಮ ದಿನಾಂಕ
+                <input id="dob" type="date">
+            </label>
+
+            <label>
+                ದಾಖಲಾತಿ ಸಂಖ್ಯೆ
+                <input
+                    id="admissionNo"
+                    placeholder="ದಾಖಲಾತಿ ಸಂಖ್ಯೆ">
+            </label>
+
+            <label>
+                ವಿದ್ಯಾರ್ಥಿಯ ಲಿಂಗ
+
+                <select id="gender">
+
+                    <option value="">
+                        ಆಯ್ಕೆ ಮಾಡಿ
+                    </option>
+
+                    <option>
+                        ಗಂಡು
+                    </option>
+
+                    <option>
+                        ಹೆಣ್ಣು
+                    </option>
+
+                    <option>
+                        ಇತರೆ
+                    </option>
+
+                </select>
+
+            </label>
+
+            <label>
+                ಪ್ರಮಾಣ ಪತ್ರ ದಿನಾಂಕ
+                <input
+                    id="certificateDate"
+                    type="date">
+            </label>
+
+            <label>
+                ಮುಖ್ಯ ಶಿಕ್ಷಕರ ಹೆಸರು
+                <input
+                    id="headmasterName"
+                    placeholder="ಹೆಸರು">
+            </label>
+
+        </div>
+
+
+        <label class="full">
+
+            ಪ್ರಮಾಣ ಪತ್ರದ ಪಠ್ಯ
+
+            <textarea
+                id="certificateText"
+                rows="5">ಮೇಲ್ಕಂಡ ವಿದ್ಯಾರ್ಥಿ/ವಿದ್ಯಾರ್ಥಿನಿಯು ನಮ್ಮ ಶಾಲೆಯಲ್ಲಿ ಓದುತ್ತಿರುವ ವಿದ್ಯಾರ್ಥಿಯಾಗಿದ್ದು, ಶಾಲಾ ದಾಖಲಾತಿಯ ಪ್ರಕಾರ ಮೇಲಿನ ಮಾಹಿತಿಯು ಸತ್ಯವಾಗಿರುತ್ತದೆ ಎಂದು ಈ ಮೂಲಕ ದೃಢೀಕರಿಸಲಾಗುತ್ತದೆ.</textarea>
+
+        </label>
+
+
+        <!-- IMAGE UPLOAD -->
+
+        <div class="upload-grid">
+
+            <div>
+
+                <h3>ಶಾಲೆಯ Logo</h3>
+
+                <input
+                    id="logoUpload"
+                    type="file"
+                    accept="image/*">
+
+                <button
+                    class="small-btn"
+                    data-remove="logo">
+
+                    Logo ತೆಗೆದುಹಾಕಿ
+
+                </button>
+
+            </div>
+
+
+            <div>
+
+                <h3>ವಿದ್ಯಾರ್ಥಿಯ Photo</h3>
+
+                <input
+                    id="photoUpload"
+                    type="file"
+                    accept="image/*">
+
+                <button
+                    class="small-btn"
+                    data-remove="photo">
+
+                    Photo ತೆಗೆದುಹಾಕಿ
+
+                </button>
+
+            </div>
+
+
+            <div>
+
+                <h3>ಮುಖ್ಯ ಶಿಕ್ಷಕರ Signature</h3>
+
+                <input
+                    id="signatureUpload"
+                    type="file"
+                    accept="image/*">
+
+                <button
+                    class="small-btn"
+                    data-remove="signature">
+
+                    Signature ತೆಗೆದುಹಾಕಿ
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- A4 PAPER -->
+
+    <section class="paper-wrap">
+
+        <article id="certificate" class="paper">
+
+            <!-- HEADER -->
+
+            <header class="certificate-header">
+
+                <!-- LOGO -->
+
+                <div class="logo-box">
+
+                    <img
+                        id="logoPreview"
+                        alt="School Logo">
+
+                    <span id="logoPlaceholder">
+                        LOGO
+                    </span>
+
+                </div>
+
+
+                <!-- SCHOOL -->
+
+                <div class="school-heading">
+
+                    <div class="govt">
+                        ಕರ್ನಾಟಕ ಸರ್ಕಾರ
+                    </div>
+
+                    <h1 id="previewSchoolName">
+                        ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ
+                    </h1>
+
+                    <div
+                        id="previewSchoolPlace"
+                        class="place">
+
+                        ಬುಗಡಿತಾಂಡಾ
+
+                    </div>
+
+                    <div
+                        id="previewSchoolAddress"
+                        class="address">
+                    </div>
+
+                </div>
+
+
+                <!-- STUDENT PHOTO -->
+
+                <div class="photo-box">
+
+                    <img
+                        id="photoPreview"
+                        alt="Student Photo">
+
+                    <span id="photoPlaceholder">
+                        ವಿದ್ಯಾರ್ಥಿ<br>
+                        ಫೋಟೋ
+                    </span>
+
+                </div>
+
+            </header>
+
+
+            <div class="rule"></div>
+
+
+            <!-- TITLE -->
+
+            <h2
+                id="previewTitle"
+                class="title">
+
+                ಶಾಲಾ ದೃಢೀಕರಣ ಪತ್ರ
+
+            </h2>
+
+
+            <!-- META -->
+
+            <div class="certificate-meta">
+
+                <div>
+
+                    <b>ದಾಖಲಾತಿ ಸಂಖ್ಯೆ:</b>
+
+                    <span id="previewAdmission">
+                        ________________
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <b>ದಿನಾಂಕ:</b>
+
+                    <span id="previewDate">
+                        ________________
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- BODY -->
+
+            <div class="body-text">
+
+                <p>
+
+                    ಶ್ರೀ / ಶ್ರೀಮತಿ / ಕುಮಾರಿ
+
+                    <span
+                        class="line-field"
+                        id="previewStudent">
+
+                        ____________________________
+
+                    </span>
+
+                    ರವರು
+
+                    <span
+                        class="line-field short"
+                        id="previewClass">
+
+                        ____________
+
+                    </span>
+
+                    ತರಗತಿಯಲ್ಲಿ,
+
+                    <span
+                        class="line-field short"
+                        id="previewYear">
+
+                        __________
+
+                    </span>
+
+                    ಶೈಕ್ಷಣಿಕ ಸಾಲಿನಲ್ಲಿ ನಮ್ಮ ಶಾಲೆಯಲ್ಲಿ
+                    ವ್ಯಾಸಂಗ ಮಾಡುತ್ತಿದ್ದಾರೆ.
+
+                </p>
+
+
+                <p>
+
+                    ಇವರ ಜನ್ಮ ದಿನಾಂಕ
+
+                    <span
+                        class="line-field short"
+                        id="previewDob">
+
+                        ____________
+
+                    </span>
+
+                    ಹಾಗೂ ಲಿಂಗ
+
+                    <span
+                        class="line-field short"
+                        id="previewGender">
+
+                        ____________
+
+                    </span>
+
+                    ಎಂದು ಶಾಲಾ ದಾಖಲಾತಿಯಲ್ಲಿ ನಮೂದಿಸಲಾಗಿದೆ.
+
+                </p>
+
+
+                <p id="previewText">
+
+                    ಮೇಲ್ಕಂಡ ವಿದ್ಯಾರ್ಥಿ/ವಿದ್ಯಾರ್ಥಿನಿಯು ನಮ್ಮ ಶಾಲೆಯಲ್ಲಿ
+                    ಓದುತ್ತಿರುವ ವಿದ್ಯಾರ್ಥಿಯಾಗಿದ್ದು, ಶಾಲಾ ದಾಖಲಾತಿಯ ಪ್ರಕಾರ
+                    ಮೇಲಿನ ಮಾಹಿತಿಯು ಸತ್ಯವಾಗಿರುತ್ತದೆ ಎಂದು ಈ ಮೂಲಕ
+                    ದೃಢೀಕರಿಸಲಾಗುತ್ತದೆ.
+
+                </p>
+
+            </div>
+
+
+            <!-- SIGNATURE -->
+
+            <div class="signature-area">
+
+                <div class="date-block">
+
+                    <div>
+
+                        <b>ಸ್ಥಳ:</b>
+
+                        <span id="previewPlaceBottom">
+                            ಬುಗಡಿತಾಂಡಾ
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <b>ದಿನಾಂಕ:</b>
+
+                        <span id="previewDateBottom">
+                            ____________
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="sign-block">
+
+                    <div class="signature-space">
+
+                        <img
+                            id="signaturePreview"
+                            alt="Signature">
+
+                    </div>
+
+
+                    <div class="sign-line"></div>
+
+
+                    <b>
+                        ಮುಖ್ಯ ಶಿಕ್ಷಕರು / ಮುಖ್ಯೋಪಾಧ್ಯಾಯರು
+                    </b>
+
+
+                    <div id="previewHeadmaster"></div>
+
+
+                    <div id="previewSchoolFooter">
+                        ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- FOOTER -->
+
+            <footer class="certificate-footer">
+
+                <span>
+                    ಶಾಲಾ ದಾಖಲೆ ಆಧಾರಿತ ಪ್ರಮಾಣ ಪತ್ರ
+                </span>
+
+                <span>
+                    ಅಧಿಕೃತ ಬಳಕೆಗಾಗಿ
+                </span>
+
+            </footer>
+
+        </article>
+
+    </section>
+
+</main>
+
+
+<div id="status" class="status no-print"></div>
+
+
+<!-- PDF LIBRARY -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js">
+</script>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
